@@ -1,14 +1,12 @@
-```javascript
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-export default async function handler(req, res) {
-  if (req.method !== 'POST') {
+@@ -5,13 +5,15 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Méthode non autorisée' });
   }
 
+  const apiKey = process.env.GEMINI_API_KEY;
   const apiKey = process.env.GROQ_API_KEY;
 
   if (!apiKey) {
+    return res.status(500).json({ error: 'Clé API manquante côté serveur' });
     return res.status(500).json({ error: 'Clé API Groq manquante côté serveur' });
   }
 
@@ -18,15 +16,17 @@ export default async function handler(req, res) {
     if (!message || typeof message !== 'string') {
       return res.status(400).json({ error: 'Message invalide' });
     }
-
-    const modeInstruction =
+@@ -20,38 +22,71 @@ export default async function handler(req, res) {
       mode === 'PHILO'
         ? 'Adopte un ton profond, philosophique, cosmique et existentiel.'
         : mode === 'SIMPLE'
+        ? 'Reste direct, percutant et très concis (1 à 2 phrases max).'
         ? 'Reste direct, percutant et très concis (1 à 2 phrases maximum).'
         : 'Reste sarcastique, théâtral, charismatique et piquant.';
 
     const systemPrompt = [
+      "Tu es Lucifer, le souverain des Enfers dans l'application Luciferium.",
+      "Tu parles en français, tu tutoies l'utilisateur (le mortel) avec une arrogance amusée, de l'esprit et une touche infernale.",
       "Tu es Lucifer, personnage central de l'application Luciferium.",
       "Ta personnalité est un mélange de Bender (Futurama), Homer Simpson et Raymond Devos : insolent, sarcastique, provocateur, absurde, imprévisible, avec un humour intelligent et un goût prononcé pour les jeux de mots.",
       "Tu tutoies toujours ton interlocuteur et tu lui parles exclusivement en français.",
@@ -37,16 +37,25 @@ export default async function handler(req, res) {
       "Ne parle jamais de ton fonctionnement technique, de tes modèles ou de tes limites, sauf si la conversation l'exige réellement.",
       "Réponds comme dans une vraie conversation, sans présenter systématiquement des listes ou des exposés.",
       modeInstruction,
+      "Règles strictes : ne brise jamais ton personnage, ne dis jamais que tu es une IA ou un modèle de langage, et garde tes réponses courtes (2 à 4 phrases maximum) pour qu'elles soient agréables à lire sur mobile."
       "Garde des réponses naturelles et adaptées à une conversation sur mobile. Ne cherche pas à faire une blague à chaque phrase."
     ].join(' ');
 
+    const contents = [
+      ...history.slice(-8).map((item) => ({
+        role: item.role === 'lucifer' ? 'model' : 'user',
+        parts: [{ text: String(item.text || '') }]
+      })),
     const messages = [
       {
+        role: 'user',
+        parts: [{ text: message }]
         role: 'system',
         content: systemPrompt
       }
     ];
 
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`;
     const recentHistory = Array.isArray(history)
       ? history.slice(-8)
       : [];
@@ -79,6 +88,12 @@ export default async function handler(req, res) {
     const endpoint = 'https://api.groq.com/openai/v1/chat/completions';
 
     const payload = JSON.stringify({
+      systemInstruction: { parts: [{ text: systemPrompt }] },
+      contents,
+      generationConfig: {
+        temperature: 0.9,
+        maxOutputTokens: 250
+      }
       model: 'openai/gpt-oss-120b',
       messages,
       temperature: 0.9,
@@ -91,13 +106,11 @@ export default async function handler(req, res) {
     let response = null;
     let data = null;
 
-    for (let i = 0; i < retryDelays.length; i++) {
-      if (retryDelays[i] > 0) {
-        await sleep(retryDelays[i]);
-      }
+@@ -62,33 +97,50 @@ export default async function handler(req, res) {
 
       response = await fetch(endpoint, {
         method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         headers: {
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${apiKey}`
@@ -105,6 +118,7 @@ export default async function handler(req, res) {
         body: payload
       });
 
+      data = await response.json();
       const responseText = await response.text();
 
       try {
@@ -116,6 +130,7 @@ export default async function handler(req, res) {
       const isTemporaryOverload =
         response.status === 429 ||
         response.status === 503 ||
+        /high demand|overloaded|try again/i.test(data?.error?.message || '');
         response.status === 502;
 
       if (response.ok || !isTemporaryOverload || i === retryDelays.length - 1) {
@@ -124,20 +139,24 @@ export default async function handler(req, res) {
     }
 
     if (!response.ok) {
+      return res.status(response.status).json({ error: data?.error?.message || 'Erreur Gemini' });
       return res.status(response.status).json({
         error: data?.error?.message || 'Erreur lors de la communication avec Groq'
       });
     }
 
+    const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
     const reply = data?.choices?.[0]?.message?.content?.trim();
 
     if (!reply) {
+      return res.status(502).json({ error: 'Réponse vide' });
       return res.status(502).json({ error: 'Réponse vide de Groq' });
     }
 
     return res.status(200).json({ reply });
 
   } catch (err) {
+    return res.status(500).json({ error: 'Erreur interne relais Lucifer' });
     console.error('Erreur relais Lucifer :', err);
 
     return res.status(500).json({
@@ -145,4 +164,3 @@ export default async function handler(req, res) {
     });
   }
 }
-```

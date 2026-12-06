@@ -38,7 +38,8 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 @media(min-width:1101px){.hero{width:min(100%,1200px,max(500px,calc(195svh - 570px)))}.title-link{aspect-ratio:1024/500}}
 @media(max-width:600px){.hero,.title-link,.video-container,.news,.ad-area{width:100%;min-width:0;max-width:100%}.video-prompt{width:100%;min-width:0}.footer{width:100%;overflow-wrap:anywhere}}
 .teaser-portrait{display:block;width:52px;height:52px;object-fit:contain;margin:0 auto 4px}.video-prompt{padding:5px 8px;font-size:12px}.video-prompt p{margin:4px 0}.video-prompt button{padding:6px 9px}@media(max-width:600px){.teaser-portrait{width:48px;height:48px}}
-</style></head>
+.video-container{border:0;box-shadow:none;background:transparent;overflow:visible}.video-container .nebula-player{width:100%}
+</style><link rel="stylesheet" href="nebula-player.css"><script defer src="nebula-player.js"></script></head>
 <body>
 <img src="acceuil_site.png" class="bg" alt="" aria-hidden="true">
 <main class="layout">
@@ -52,17 +53,13 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 <div id="secret-link" style="display:none"><a class="access-link" href="deux.xhtml">Deux</a></div>
 <a class="access-link" href="acces.html">Accès spécial</a></section>
 <section class="video-container" aria-label="Teaser officiel de Luciferium">
-<div id="video-player" class="video-player"><div id="video-prompt" class="video-prompt"><img class="teaser-portrait" src="lucifer_head.png" alt=""><strong>Teaser officiel de Luciferium</strong><p>Le lecteur YouTube peut utiliser des cookies et transmettre des données à Google.</p><button id="activate-video" type="button">Autoriser et lire la vidéo</button><p><a href="https://youtu.be/Z1bH1B3AuGI" target="_blank" rel="noopener noreferrer">Voir directement sur YouTube</a></p></div></div>
-<div class="video-controls" id="video-controls" hidden style="display:none"><button type="button" id="stop-video">Désactiver le lecteur</button><a href="https://youtu.be/Z1bH1B3AuGI" target="_blank" rel="noopener noreferrer">YouTube</a></div></section>
+<div class="nebula-player" data-theme="infernal" data-src="luciferium.mp4" data-poster="poster.jpg" data-title="Teaser officiel Luciferium" data-autoplay="true" data-loop="true"></div>
+<noscript><video controls playsinline preload="metadata" src="luciferium.mp4" poster="poster.jpg" style="display:block;width:100%"></video></noscript>
+</section>
 <footer class="footer"><a href="deux.html">Politique de confidentialité</a><button type="button" id="cookie-settings">Paramètres de confidentialité et des cookies</button><a href="https://nebulacreation.fr/">Nébula Création</a><span id="cookie-status" role="status" hidden></span></footer>
 </main>
 <script>
 const SHOW_SECRET_LINK=false;
 if(SHOW_SECRET_LINK)document.getElementById("secret-link").style.display="inline-block";
-const player=document.getElementById("video-player"),prompt=document.getElementById("video-prompt"),controls=document.getElementById("video-controls");
-document.getElementById("activate-video").addEventListener("click",()=>{
- const iframe=document.createElement("iframe");iframe.src="https://www.youtube-nocookie.com/embed/Z1bH1B3AuGI?autoplay=1&mute=0&loop=1&playlist=Z1bH1B3AuGI&rel=0";iframe.title="Luciferium – Teaser officiel";iframe.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";iframe.allowFullscreen=true;player.replaceChildren(iframe);controls.hidden=false;controls.style.display="flex";
-});
-document.getElementById("stop-video").addEventListener("click",()=>{player.replaceChildren(prompt);controls.hidden=true;controls.style.display="none";document.getElementById("activate-video").focus();});
 document.getElementById("cookie-settings").addEventListener("click",()=>{const status=document.getElementById("cookie-status");if(window.googlefc&&window.googlefc.callbackQueue&&typeof window.googlefc.showRevocationMessage==="function"){window.googlefc.callbackQueue.push(window.googlefc.showRevocationMessage);status.hidden=true;}else{status.textContent="Le gestionnaire Google n'est pas disponible pour le moment. Vérifiez le chargement du site et vos extensions.";status.hidden=false;}});
 </script></body></html>

@@ -1,0 +1,40 @@
+/* Nébula Création — lecteur vidéo V1, autonome */
+.nebula-player{--accent:#ff532b;--accent2:#d41424;--panel:#1b090c;--edge:#ab3421;--ink:#fff5ee;position:relative;overflow:hidden;border:1px solid var(--edge);border-radius:12px;background:#000;color:var(--ink);font:13px/1.3 "Segoe UI",Arial,sans-serif;box-shadow:0 12px 34px #0008,0 0 18px color-mix(in srgb,var(--accent) 18%,transparent);width:100%;isolation:isolate}
+.nebula-player[data-theme="cosmos"]{--accent:#85dfff;--accent2:#9367ff;--panel:#10192d;--edge:#648ab5;--ink:#f4f8ff}
+.nebula-player *{box-sizing:border-box}
+.nebula-player .np-stage{position:relative;aspect-ratio:16/9;background:#000;display:grid;place-items:center}
+.nebula-player video{width:100%;height:100%;object-fit:contain;display:block;cursor:pointer}
+.nebula-player .np-center{position:absolute;inset:0;display:grid;place-items:center;background:transparent;border:0;color:white;cursor:pointer;padding:0}
+.nebula-player .np-center span{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;border:1px solid var(--accent);background:#10090bd9;box-shadow:0 0 20px color-mix(in srgb,var(--accent) 30%,transparent);transition:transform .2s}
+.nebula-player .np-center:hover span{transform:scale(1.09)}
+.nebula-player .np-center[hidden]{display:none}
+.nebula-player svg{width:19px;height:19px;fill:currentColor;display:block;flex-shrink:0}
+.nebula-player .np-center svg{width:25px;height:25px}
+.nebula-player .np-controls{position:absolute;bottom:0;left:0;right:0;padding:16px 10px 8px;background:linear-gradient(transparent,#07070ce8 34%,var(--panel));transition:opacity .28s,transform .28s;z-index:2}
+.nebula-player.np-playing.np-idle .np-controls{opacity:0;transform:translateY(8px);pointer-events:none}
+.nebula-player:focus-within .np-controls{opacity:1;transform:none;pointer-events:auto}
+.nebula-player .np-progress{display:block;width:100%;margin:0 0 8px;height:5px;cursor:pointer;appearance:none;border-radius:9px;background:linear-gradient(90deg,var(--accent2),var(--accent)) 0/var(--progress,0%) 100% no-repeat,#ffffff36}
+.nebula-player input[type=range]::-webkit-slider-thumb{appearance:none;width:11px;height:11px;border-radius:50%;background:var(--accent);border:0}
+.nebula-player input[type=range]::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:var(--accent);border:0}
+.nebula-player .np-row,.nebula-player .np-group{display:flex;align-items:center;gap:7px;min-width:0}
+.nebula-player .np-row{justify-content:space-between}
+.nebula-player button.np-button{display:grid;place-items:center;width:30px;height:30px;border:0;border-radius:5px;background:transparent;color:var(--ink);cursor:pointer;padding:4px;flex-shrink:0}
+.nebula-player button.np-button:hover{background:#ffffff19;color:var(--accent)}
+.nebula-player button:focus-visible,.nebula-player input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.nebula-player .np-time{font-size:10px;font-variant-numeric:tabular-nums;white-space:nowrap;color:#e3dce0}
+.nebula-player .np-volume{width:49px;accent-color:var(--accent);margin:0;cursor:pointer}
+.nebula-player .np-signature{font-size:8px;letter-spacing:1.05px;text-transform:uppercase;white-space:nowrap;opacity:.8;text-align:center;line-height:1.2}
+.nebula-player .np-signature b{color:var(--accent);font-weight:700}
+.nebula-player .np-status{position:absolute;left:9px;right:9px;top:9px;padding:7px 10px;background:#100b12df;border:1px solid #ffffff36;border-radius:7px;text-align:center;font-size:12px;pointer-events:none;z-index:3}
+.nebula-player .np-status[hidden]{display:none}
+.nebula-player .np-button[aria-pressed=true]{color:var(--accent)}
+.nebula-player:fullscreen{border:0;border-radius:0;display:flex;align-items:center;justify-content:center;max-width:none;height:100%}
+.nebula-player:fullscreen .np-stage{width:100%;height:100%;aspect-ratio:auto}
+@container(max-width:350px){.nebula-player .np-volume{display:none}.nebula-player .np-signature{font-size:7px;letter-spacing:.3px}.nebula-player .np-row,.nebula-player .np-group{gap:3px}}
+.nebula-player{container-type:inline-size}
+@media(prefers-reduced-motion:reduce){.nebula-player *{transition:none!important}}
+
+.nebula-player .np-volume{appearance:none;height:4px;background:#ffffff45;border:0;border-radius:8px;outline-offset:5px}
+.nebula-player .np-volume::-moz-range-progress{height:4px;background:var(--accent);border-radius:8px}
+.nebula-player .np-volume::-webkit-slider-runnable-track{height:4px;background:#ffffff45;border-radius:8px}
+.nebula-player .np-volume::-webkit-slider-thumb{margin-top:-3.5px}

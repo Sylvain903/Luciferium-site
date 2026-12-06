@@ -11,8 +11,8 @@
 .nebula-player svg{width:19px;height:19px;fill:currentColor;display:block;flex-shrink:0}
 .nebula-player .np-center svg{width:25px;height:25px}
 .nebula-player .np-controls{position:absolute;bottom:0;left:0;right:0;padding:16px 10px 8px;background:linear-gradient(transparent,#07070ce8 34%,var(--panel));transition:opacity .28s,transform .28s;z-index:2}
-.nebula-player.np-playing.np-idle .np-controls{opacity:0;transform:translateY(8px);pointer-events:none}
-.nebula-player:focus-within .np-controls{opacity:1;transform:none;pointer-events:auto}
+.nebula-player.np-playing.np-idle:not(:focus-visible):not(:has(:focus-visible)) .np-controls{opacity:0;transform:translateY(8px);pointer-events:none}
+.nebula-player:has(:focus-visible) .np-controls{opacity:1;transform:none;pointer-events:auto}
 .nebula-player .np-progress{display:block;width:100%;margin:0 0 8px;height:5px;cursor:pointer;appearance:none;border-radius:9px;background:linear-gradient(90deg,var(--accent2),var(--accent)) 0/var(--progress,0%) 100% no-repeat,#ffffff36}
 .nebula-player input[type=range]::-webkit-slider-thumb{appearance:none;width:11px;height:11px;border-radius:50%;background:var(--accent);border:0}
 .nebula-player input[type=range]::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:var(--accent);border:0}
@@ -41,3 +41,9 @@
 /* Keep audio control visible when autoplay starts silently. */
 .nebula-player.np-await-sound .np-controls{opacity:1;transform:none;pointer-events:auto}
 .nebula-player.np-await-sound .np-mute{color:var(--accent);background:#ffffff20}
+
+/* Curseur invisible uniquement pendant la lecture sans commandes. */
+@media (hover:hover) and (pointer:fine){
+.nebula-player.np-playing.np-idle:not(:focus-visible):not(:has(:focus-visible)),
+.nebula-player.np-playing.np-idle:not(:focus-visible):not(:has(:focus-visible)) *{cursor:none!important}
+}

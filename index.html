@@ -1,243 +1,59 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Accueil - Luciferium</title>
-  <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      height: 100%;
-      width: 100%;
-      overflow: hidden;
-      font-family: Arial, sans-serif;
-      color: white;
-    }
-
-    /* ✅ Image de fond affichée en entier (plus de zoom ni de rognage) */
-.bg {
-  position: fixed;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  background-image: url("ton_image.jpg");
-  background-size: 120%; /* ici tu contrôles le “zoom” */
-  background-position: center center;
-  background-repeat: no-repeat;
-  z-index: -1;
-  filter: brightness(1);
-}
-
-    .btn-container {
-      position: absolute;
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      text-align: center; width: 100%;
-    }
-
-    .btn-luciferium {
-      width: 100%; max-width: 1200px; height: auto;
-      cursor: pointer; transition: transform .2s, filter .2s;
-      animation: pulseGlow 2s infinite, glitch 6s infinite;
-    }
-
-    .btn-luciferium:hover { transform: scale(1.05); filter: brightness(1.2); }
-
-    @keyframes pulseGlow {
-      0%,100%{filter:drop-shadow(0 0 6px #f00) drop-shadow(0 0 12px #f4500)}
-      50%{filter:drop-shadow(0 0 12px #f00) drop-shadow(0 0 24px #f60)}
-    }
-    @keyframes glitch {
-      0%,95%,100%{transform:none}
-      96%{transform:translateX(-2px) skewX(-5deg)}
-      97%{transform:translateX(2px) skewX(5deg)}
-      98%{transform:translateX(-1px) skewX(-3deg)}
-      99%{transform:translateX(1px) skewX(3deg)}
-    }
-
-    .video-container {
-      position: absolute;
-      top: 20px; right: 20px;
-      width: 320px;
-      max-width: 90%;
-      z-index: 100;
-      border: 2px solid #ff4500; /* Bordure rouge Lucifer */
-      box-shadow: 0 0 15px rgba(255, 69, 0, 0.5); /* Lueur infernale */
-      border-radius: 8px;
-      overflow: hidden;
-      background: #000;
-    }
-
-    .video-container iframe {
-      width: 100%;
-      aspect-ratio: 16/9;
-      display: block;
-      border: none;
-    }
-
-    .news {
-      position: absolute;
-      top: 20px; left: 20px;
-      width: 300px;
-      font-size: 14px;
-      text-align: left;
-      line-height: 1.4;
-      background: rgba(0,0,0,0.5);
-      padding: 10px;
-      border-radius: 6px;
-      z-index: 10;
-    }
-
-    .access-link {
-      margin-top: 10px;
-      padding: 8px;
-      background: rgba(0,0,0,0.6);
-      border: 1px solid #ff4500;
-      border-radius: 5px;
-      display: inline-block;
-    }
-
-    .access-link a {
-      color: #ff4500;
-      text-decoration: none;
-      font-weight: bold;
-      font-size: 15px;
-    }
-
-    .access-link:hover {
-      background: #ff4500;
-    }
-
-    .access-link:hover a {
-      color: #000;
-    }
-
-    /* ✅ Portrait mobile : tout empilé */
-    @media screen and (max-width: 768px) and (orientation: portrait) {
-      body {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: flex-start;
-        overflow-y: auto;
-      }
-
-      .video-container {
-        position: relative;
-        top: 0;
-        right: 0;
-        width: 100%;
-        max-width: 100%;
-        margin-top: 10px;
-      }
-
-      .news {
-        position: relative;
-        top: 0;
-        left: 0;
-        width: 95%;
-        margin: 10px auto;
-        border-radius: 8px;
-        text-align: center;
-        background: rgba(0, 0, 0, 0.7);
-      }
-
-
-      .btn-container {
-        z-index: 1;
-      }
-    }
-
-    /* ✅ Paysage mobile réduit : mêmes positions mais plus petit */
-    @media screen and (orientation: landscape) and (max-width: 1024px) {
-      body {
-        background-size: cover;
-        background-position: center;
-        background-attachment: fixed;
-      }
-
-      .news {
-        position: absolute;
-        top: 20px;
-        left: 20px;
-        width: 20%;
-        font-size: 11px;
-        padding: 6px;
-        background: rgba(0,0,0,0.55);
-        border-radius: 8px;
-      }
-
-      .video-container {
-        position: absolute;
-        top: 20px;
-        right: 20px;
-        width: 26%;
-      }
-
-
-
-
-      iframe, video {
-        width: 100%;
-        height: auto;
-        max-height: 35vh;
-      }
-
-      img.bg {
-        filter: brightness(1.0) saturate(1.3);
-        transform: none; /* ✅ image non zoomée */
-      }
-    }
-  </style>
-</head>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accueil - Luciferium</title>
+<meta name="description" content="Découvrez Luciferium, son teaser officiel et les actualités du projet Nébula Création.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1790830158799744" crossorigin="anonymous"></script>
+<style>
+*{box-sizing:border-box}html{background:#080405;color-scheme:dark}body{margin:0;min-height:100vh;min-height:100svh;color:#fff;font-family:Arial,sans-serif}
+.bg{position:fixed;inset:0;width:100%;height:100%;object-fit:fill;z-index:-1;pointer-events:none}
+.layout{display:grid;grid-template-columns:minmax(210px,300px) minmax(0,1fr) minmax(230px,320px);grid-template-areas:"news ad video" "hero hero hero" "footer footer footer";grid-template-rows:auto minmax(0,1fr) auto;gap:14px 20px;align-items:start;min-height:100vh;min-height:100svh;padding:16px 20px 10px}
+.ad-area{grid-area:ad;align-self:start;justify-self:center;width:100%;max-width:728px;min-width:0;text-align:center;min-height:90px}
+.ad-area .adsbygoogle{display:block;width:100%;min-height:90px}
+.hero{grid-area:hero;align-self:center;justify-self:center;width:min(100%,1200px);min-width:0;text-align:center;z-index:1}
+.title-link{position:relative;display:block;width:100%;aspect-ratio:1024/570;overflow:hidden;text-decoration:none;outline-offset:4px;transition:filter .25s}
+.title-link img{position:absolute;width:100%;height:auto;left:0;top:50%;transform:translateY(-50%);filter:drop-shadow(0 0 8px #f00);pointer-events:none;animation:pulseGlow 2s infinite}
+.title-link:hover{filter:brightness(1.15)}
+@keyframes pulseGlow{0%,100%{filter:drop-shadow(0 0 6px #f00)}50%{filter:drop-shadow(0 0 12px #f30) drop-shadow(0 0 18px #f60)}}
+.news{grid-area:news;background:rgba(0,0,0,.68);padding:12px;border-radius:8px;line-height:1.45;font-size:14px}
+.news h3{margin:0 0 8px}.news p{margin:7px 0}
+.access-link{display:inline-block;margin-top:8px;color:#ff8050;border:1px solid #ff4500;background:#160908;padding:7px 9px;border-radius:5px;text-decoration:none;font-weight:bold}
+.video-container{grid-area:video;width:100%;border:2px solid #ff4500;box-shadow:0 0 15px #ff450055;border-radius:8px;overflow:hidden;background:#080405}
+.video-player{width:100%;aspect-ratio:16/9;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse,#33100d,#080405 80%);text-align:center}
+.video-player iframe{display:block;width:100%;height:100%;border:0}
+.video-prompt{padding:9px 12px;font-size:12px;line-height:1.35}.video-prompt p{margin:6px 0}
+.video-prompt button,.video-controls button{font:inherit;color:#fff;background:#a33213;border:1px solid #ff7649;border-radius:6px;padding:8px 11px;cursor:pointer;font-weight:bold}
+.video-prompt a{color:#ffb79d}.video-controls{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;padding:8px;font-size:12px}.video-controls a{color:#ffb79d}
+.footer{grid-area:footer;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 18px;text-align:center;font-size:12px;padding:7px 12px;background:#100707a8;border-radius:6px;justify-self:center}
+.footer a,.footer button{color:#f4d8cf}.footer button{font:inherit;background:none;border:0;text-decoration:underline;cursor:pointer;padding:0}
+a:focus-visible,button:focus-visible{outline:2px solid #ffb79d;outline-offset:3px}
+@media(max-width:1100px){.layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"ad ad" "hero hero" "news video" "footer footer";grid-template-rows:auto auto 1fr auto;max-width:100%;padding:12px;gap:12px}.hero{max-width:960px}.news{justify-self:start;max-width:340px;width:100%}.video-container{justify-self:end;max-width:350px}.ad-area{max-width:728px}}
+@media(max-width:600px){.layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"ad" "hero" "video" "news" "footer";grid-template-rows:auto auto auto auto 1fr;gap:12px}.hero{width:100%}.title-link{aspect-ratio:1024/590}.video-container,.news{justify-self:center;max-width:400px}.ad-area{min-height:50px;max-width:100%}.ad-area .adsbygoogle{min-height:50px}.footer{align-self:end}.bg{object-fit:cover}}
+@media(prefers-reduced-motion:reduce){.title-link img{animation:none}}
+</style></head>
 <body>
-  <img src="acceuil_site.png" class="bg" alt="Accueil Luciferium">
-
-  <div class="btn-container">
-<a href="deux.html">
-  <img src="bouton_acces.png" class="btn-luciferium" alt="Accès Luciferium">
-</a>
-  </div>
-<div class="video-container">
-    <iframe 
-        src="https://www.youtube.com/embed/Z1bH1B3AuGI?autoplay=1&mute=0&loop=1&playlist=Z1bH1B3AuGI&rel=0" 
-        title="Luciferium Teaser" 
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-        allowfullscreen>
-    </iframe>
-  </div>
-
-  <div class="news">
-    <h3>📰 News</h3>
-    <p>- Bienvenue sur le site Luciferium !</p>
-    <p>- Notre application arrive très bientôt.</p>
-    <p>- Des animations exclusives sont en préparation…</p>
-    <p>- Et des petites surprises sur le site au fil du temps.</p>
-
-  <div class="access-link" id="secret-link" style="display:none;">
-  <a href="deux.xhtml">Deux</a>
-</div>
-
-      <a href="acces.html">Accès spécial</a>
-    </div>
-
-  <script>
-const SHOW_SECRET_LINK = false;
-    if (SHOW_SECRET_LINK) {
-      document.getElementById("secret-link").style.display = "inline-block";
-    }
-  </script>
-
-</body>
-</html>
-
-
-
-
-
-
-
-
-
-
-
+<img src="acceuil_site.png" class="bg" alt="" aria-hidden="true">
+<main class="layout">
+<section class="ad-area" aria-label="Publicité">
+<!-- Luciferium Web - Bandeau horizontal accueil -->
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1790830158799744" data-ad-slot="6976536416" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
+<script>(window.adsbygoogle=window.adsbygoogle||[]).push({});</script>
+</section>
+<div class="hero"><a class="title-link" href="deux.html" aria-label="Luciferium – Politique de confidentialité"><img src="bouton_acces.png" alt="LUCIFERIUM"></a></div>
+<section class="news"><h3>📰 News</h3><p>- Bienvenue sur le site Luciferium !</p><p>- Notre application arrive très bientôt.</p><p>- Des animations exclusives sont en préparation…</p><p>- Et des petites surprises sur le site au fil du temps.</p>
+<div id="secret-link" style="display:none"><a class="access-link" href="deux.xhtml">Deux</a></div>
+<a class="access-link" href="acces.html">Accès spécial</a></section>
+<section class="video-container" aria-label="Teaser officiel de Luciferium">
+<div id="video-player" class="video-player"><div id="video-prompt" class="video-prompt"><strong>Teaser officiel de Luciferium</strong><p>Le lecteur YouTube peut utiliser des cookies et transmettre des données à Google.</p><button id="activate-video" type="button">Autoriser et lire la vidéo</button><p><a href="https://youtu.be/Z1bH1B3AuGI" target="_blank" rel="noopener noreferrer">Voir directement sur YouTube</a></p></div></div>
+<div class="video-controls" id="video-controls" hidden style="display:none"><button type="button" id="stop-video">Désactiver le lecteur</button><a href="https://youtu.be/Z1bH1B3AuGI" target="_blank" rel="noopener noreferrer">YouTube</a></div></section>
+<footer class="footer"><a href="deux.html">Politique de confidentialité</a><button type="button" id="cookie-settings">Paramètres de confidentialité et des cookies</button><a href="https://nebulacreation.fr/">Nébula Création</a><span id="cookie-status" role="status" hidden></span></footer>
+</main>
+<script>
+const SHOW_SECRET_LINK=false;
+if(SHOW_SECRET_LINK)document.getElementById("secret-link").style.display="inline-block";
+const player=document.getElementById("video-player"),prompt=document.getElementById("video-prompt"),controls=document.getElementById("video-controls");
+document.getElementById("activate-video").addEventListener("click",()=>{
+ const iframe=document.createElement("iframe");iframe.src="https://www.youtube-nocookie.com/embed/Z1bH1B3AuGI?autoplay=1&mute=0&loop=1&playlist=Z1bH1B3AuGI&rel=0";iframe.title="Luciferium – Teaser officiel";iframe.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";iframe.allowFullscreen=true;player.replaceChildren(iframe);controls.hidden=false;controls.style.display="flex";
+});
+document.getElementById("stop-video").addEventListener("click",()=>{player.replaceChildren(prompt);controls.hidden=true;controls.style.display="none";document.getElementById("activate-video").focus();});
+document.getElementById("cookie-settings").addEventListener("click",()=>{const status=document.getElementById("cookie-status");if(window.googlefc&&window.googlefc.callbackQueue&&typeof window.googlefc.showRevocationMessage==="function"){window.googlefc.callbackQueue.push(window.googlefc.showRevocationMessage);status.hidden=true;}else{status.textContent="Le gestionnaire Google n'est pas disponible pour le moment. Vérifiez le chargement du site et vos extensions.";status.hidden=false;}});
+</script></body></html>

@@ -29,6 +29,15 @@ a:focus-visible,button:focus-visible{outline:2px solid #ffb79d;outline-offset:3p
 @media(max-width:1100px){.layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"ad ad" "hero hero" "news video" "footer footer";grid-template-rows:auto auto 1fr auto;max-width:100%;padding:12px;gap:12px}.hero{max-width:960px}.news{justify-self:start;max-width:340px;width:100%}.video-container{justify-self:end;max-width:350px}.ad-area{max-width:728px}}
 @media(max-width:600px){.layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"ad" "hero" "video" "news" "footer";grid-template-rows:auto auto auto auto 1fr;gap:12px}.hero{width:100%}.title-link{aspect-ratio:1024/590}.video-container,.news{justify-self:center;max-width:400px}.ad-area{min-height:50px;max-width:100%}.ad-area .adsbygoogle{min-height:50px}.footer{align-self:end}.bg{object-fit:cover}}
 @media(prefers-reduced-motion:reduce){.title-link img{animation:none}}
+/* Fit the complete title and footer in the desktop viewport; keep mobile columns fluid. */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+.layout{width:100%;min-width:0}
+.layout>*{min-width:0}.ad-area{max-width:728px}.footer{max-width:100%}
+.news p{margin:5px 0}
+.news{padding:10px}
+@media(min-width:1101px){.hero{width:min(100%,1200px,max(500px,calc(195svh - 570px)))}.title-link{aspect-ratio:1024/500}}
+@media(max-width:600px){.hero,.title-link,.video-container,.news,.ad-area{width:100%;min-width:0;max-width:100%}.video-prompt{width:100%;min-width:0}.footer{width:100%;overflow-wrap:anywhere}}
+.teaser-portrait{display:block;width:52px;height:52px;object-fit:contain;margin:0 auto 4px}.video-prompt{padding:5px 8px;font-size:12px}.video-prompt p{margin:4px 0}.video-prompt button{padding:6px 9px}@media(max-width:600px){.teaser-portrait{width:48px;height:48px}}
 </style></head>
 <body>
 <img src="acceuil_site.png" class="bg" alt="" aria-hidden="true">
@@ -43,7 +52,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #ffb79d;outline-offset:3p
 <div id="secret-link" style="display:none"><a class="access-link" href="deux.xhtml">Deux</a></div>
 <a class="access-link" href="acces.html">Accès spécial</a></section>
 <section class="video-container" aria-label="Teaser officiel de Luciferium">
-<div id="video-player" class="video-player"><div id="video-prompt" class="video-prompt"><strong>Teaser officiel de Luciferium</strong><p>Le lecteur YouTube peut utiliser des cookies et transmettre des données à Google.</p><button id="activate-video" type="button">Autoriser et lire la vidéo</button><p><a href="https://youtu.be/Z1bH1B3AuGI" target="_blank" rel="noopener noreferrer">Voir directement sur YouTube</a></p></div></div>
+<div id="video-player" class="video-player"><div id="video-prompt" class="video-prompt"><img class="teaser-portrait" src="lucifer_head.png" alt=""><strong>Teaser officiel de Luciferium</strong><p>Le lecteur YouTube peut utiliser des cookies et transmettre des données à Google.</p><button id="activate-video" type="button">Autoriser et lire la vidéo</button><p><a href="https://youtu.be/Z1bH1B3AuGI" target="_blank" rel="noopener noreferrer">Voir directement sur YouTube</a></p></div></div>
 <div class="video-controls" id="video-controls" hidden style="display:none"><button type="button" id="stop-video">Désactiver le lecteur</button><a href="https://youtu.be/Z1bH1B3AuGI" target="_blank" rel="noopener noreferrer">YouTube</a></div></section>
 <footer class="footer"><a href="deux.html">Politique de confidentialité</a><button type="button" id="cookie-settings">Paramètres de confidentialité et des cookies</button><a href="https://nebulacreation.fr/">Nébula Création</a><span id="cookie-status" role="status" hidden></span></footer>
 </main>

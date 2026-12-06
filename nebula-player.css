@@ -38,3 +38,6 @@
 .nebula-player .np-volume::-moz-range-progress{height:4px;background:var(--accent);border-radius:8px}
 .nebula-player .np-volume::-webkit-slider-runnable-track{height:4px;background:#ffffff45;border-radius:8px}
 .nebula-player .np-volume::-webkit-slider-thumb{margin-top:-3.5px}
+/* Keep audio control visible when autoplay starts silently. */
+.nebula-player.np-await-sound .np-controls{opacity:1;transform:none;pointer-events:auto}
+.nebula-player.np-await-sound .np-mute{color:var(--accent);background:#ffffff20}
